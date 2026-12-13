@@ -474,6 +474,42 @@ footer .social{margin-top:18px}
 @media(max-width:850px){#recycling .rec-grid{grid-template-columns:1fr;gap:25px}#products .supply-next{flex-direction:column;align-items:flex-start}}
 @media(max-width:540px){#recycling{padding:48px 0}#recycling .rec-form-card{padding:18px}#recycling .rec-actions .btn{width:100%}}
 </style>
+
+<style id="portfolio-inline-reader">
+#mag-reader{display:block;position:relative;inset:auto;width:100%;max-width:100%;height:min(78dvh,880px);min-height:480px;margin:28px 0 0;border-radius:16px;box-shadow:0 17px 40px rgba(13,27,42,.18);scroll-margin-top:98px;z-index:1}
+#mag-reader[hidden]{display:none!important}
+#mag-reader .mag-layout{height:100%}
+#portfolio .mag-reader-note{font-size:13px;color:var(--mute);margin:12px 0 0;text-align:center}
+@media(max-width:640px){#mag-reader{width:100%;height:min(80dvh,800px);min-height:410px;margin-top:16px;border-radius:12px;border:1px solid #b2c2d9;scroll-margin-top:90px}#mag-reader .mag-footer{gap:8px}#mag-reader .mag-header h2{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){#mag-reader .mag-pages canvas{animation:mag-arrive .24s ease-out}}
+</style>
+
+<style id="stratovate-order-styles">
+#supply-order{scroll-margin-top:96px;margin:28px 0 20px;padding:25px 28px;background:var(--tint);border:1px solid #d9e2f0;border-radius:16px}
+#supply-order .ord-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:30px;align-items:start}
+#supply-order h3{font-size:24px;margin:6px 0 10px}
+#supply-order .ord-description{font-size:14px;color:var(--mute);line-height:1.55;margin-bottom:13px}
+#supply-order .ord-form{margin:0;padding:0;background:transparent;border:0;box-shadow:none}
+#supply-order .ord-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#supply-order .ord-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+#supply-order .ord-field label{font:700 13px var(--sans);color:var(--navy)}
+#supply-order .ord-field input,#supply-order .ord-field select{width:100%;min-width:0;padding:10px 11px;border:1px solid #cad7e8;border-radius:8px;margin:0;background:#fff;color:var(--ink);font:14px/1.45 var(--sans)}
+#supply-order .ord-wide{grid-column:1/-1}
+#supply-order .ord-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+#supply-order .ord-actions .btn{font:600 14px var(--sans);padding:12px 17px;text-align:center}
+#supply-order .ord-save{font:13px/1.5 var(--sans);color:var(--mute);display:flex;align-items:flex-start;gap:8px;margin-top:13px}
+#supply-order .ord-save input{width:17px;height:17px;margin:1px 0 0;flex-shrink:0}
+#supply-order .ord-pref-actions{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+#supply-order .ord-pref-actions button{font:600 13px var(--sans);padding:8px 10px;border-radius:8px;color:var(--navy2);background:#fff;border:1px solid #c9d5e6;cursor:pointer}
+#supply-order [hidden]{display:none!important}
+#supply-order .ord-result{margin-top:16px;padding:17px;background:white;border:1px solid var(--line);border-radius:10px}
+#supply-order .ord-result h4{font-size:18px;margin-bottom:7px}
+#supply-order .ord-result p{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#supply-order .ord-status{font-size:12px;color:var(--mute);margin-top:7px}
+#supply-order :is(a,button,input,select):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:820px){#supply-order .ord-grid{grid-template-columns:1fr;gap:16px}}
+@media(max-width:540px){#supply-order{padding:18px}#supply-order .ord-fields{grid-template-columns:1fr}#supply-order .ord-actions .btn{width:100%}}
+</style>
 </head>
 <body>
 <header class="nav" id="nav"><div class="wrap nav-in">
@@ -681,17 +717,54 @@ footer .social{margin-top:18px}
  </article>
   </div>
   <p class="portfolio-note">The specialist portfolios reflect individual professional experience; the corporate portfolio sets out Stratovate's service offering and supporting evidence.</p>
+ <p class="mag-reader-note">Choose Read online or select a portfolio cover to explore the pages directly on this website.</p>
+
+<div id="mag-reader" role="region" aria-labelledby="mag-title" hidden>
+ <div class="mag-layout">
+  <header class="mag-header"><div><p>Stratovate | Portfolio reader</p><h2 id="mag-title">Portfolio</h2></div><button type="button" class="mag-close" id="mag-close" aria-label="Close portfolio reader">×</button></header>
+  <div class="mag-stage" id="mag-stage" aria-label="Magazine pages"><p class="mag-status" id="mag-status" role="status" aria-live="polite">Opening portfolio…</p><div class="mag-pages" id="mag-pages" aria-label="Rendered PDF pages"></div></div>
+  <footer class="mag-footer">
+   <div class="mag-group"><button class="mag-btn" id="mag-prev" type="button" aria-label="Previous page" disabled>← Previous</button><span class="mag-counter" id="mag-count" aria-live="polite">Opening…</span><button class="mag-btn" id="mag-next" type="button" aria-label="Next page" disabled>Next →</button></div>
+   <div class="mag-group"><button class="mag-btn" id="mag-single" type="button" aria-pressed="true">Single page</button><button class="mag-btn" id="mag-spread" type="button" aria-pressed="false">Magazine spread</button><button class="mag-btn" id="mag-zoom-out" type="button" aria-label="Zoom out">−</button><button class="mag-btn mag-fit" id="mag-fit" type="button" aria-label="Fit page">Fit</button><button class="mag-btn" id="mag-zoom-in" type="button" aria-label="Zoom in">+</button></div>
+   <div class="mag-group"><a class="mag-btn" id="mag-original" href="#" target="_blank" rel="noopener">Open original PDF</a><a class="mag-btn mag-download" id="mag-download" href="#" download>Download PDF</a></div>
+  </footer>
  </div>
+</div>
+
+</div>
 </section>
 
 
 <section id="products"><div class="wrap">
   <div class="sec-head center reveal"><div class="eyebrow">Products &amp; supplies</div><h2>Products and supplies for homes, schools and businesses</h2><p>Our products and supplies offering is separate from our consulting practices. Enquire about availability, pricing, collection or delivery with Wesley.</p></div>
   <div class="pgrid">
-    <div class="pcard reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12 12c-3 0-5.5 3-5.5 5.2 0 1.7 1.5 2.3 3 2 1-.2 1.7-.5 2.5-.5s1.5.3 2.5.5c1.5.3 3-.3 3-2C17.5 15 15 12 12 12z"/></svg></div><h3>Boelie’s Bites dog food</h3><p>Dog food for pet owners, pet shops, farms and kennels. Enquire about the available bag sizes, prices and order quantities.</p><a class="btn btn-navy" href="https://wa.me/27843546307?text=Hello%20Wesley%2C%20I%20would%20like%20to%20order%20Boelie%27s%20Bites%20dog%20food.%20Please%20confirm%20available%20bag%20sizes%20and%20prices." target="_blank" rel="noopener">Enquire about dog food</a></div>
-    <div class="pcard reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4H9zM8 7h8l1 4v10H7V11z"/><path d="M10 14h4"/></svg></div><h3>Cleaning &amp; hygiene materials</h3><p>Cleaning materials and hygiene supplies for offices, schools, institutions and households. Request availability and a quotation for your requirements.</p><a class="btn btn-navy" href="https://wa.me/27843546307?text=Hello%20Wesley%2C%20I%20am%20interested%20in%20your%20cleaning%20products." target="_blank" rel="noopener">Request a quote</a></div>
-    <div class="pcard reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l3.5-1 11-11a2 2 0 00-3-3l-11 11z"/><path d="M14 6l3 3"/></svg></div><h3>Stationery</h3><p>Paper, files, writing and desk supplies for schools, offices, students, NGOs and small businesses.</p><a class="btn btn-navy" href="https://wa.me/27843546307?text=Hello%20Wesley%2C%20I%20am%20interested%20in%20your%20stationery%20supplies." target="_blank" rel="noopener">Request a quote</a></div>
+    <div class="pcard reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12 12c-3 0-5.5 3-5.5 5.2 0 1.7 1.5 2.3 3 2 1-.2 1.7-.5 2.5-.5s1.5.3 2.5.5c1.5.3 3-.3 3-2C17.5 15 15 12 12 12z"/></svg></div><h3>Boelie’s Bites dog food</h3><p>Dog food for pet owners, pet shops, farms and kennels. Enquire about the available bag sizes, prices and order quantities.</p><a class="btn btn-navy" href="#supply-order" data-supply-category="dog">Build dog food order</a></div>
+    <div class="pcard reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4H9zM8 7h8l1 4v10H7V11z"/><path d="M10 14h4"/></svg></div><h3>Cleaning &amp; hygiene materials</h3><p>Cleaning materials and hygiene supplies for offices, schools, institutions and households. Request availability and a quotation for your requirements.</p><a class="btn btn-navy" href="#supply-order" data-supply-category="clean">Request cleaning quote</a></div>
+    <div class="pcard reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l3.5-1 11-11a2 2 0 00-3-3l-11 11z"/><path d="M14 6l3 3"/></svg></div><h3>Stationery</h3><p>Paper, files, writing and desk supplies for schools, offices, students, NGOs and small businesses.</p><a class="btn btn-navy" href="#supply-order" data-supply-category="stationery">Request stationery quote</a></div>
   </div>
+
+<div id="supply-order" aria-labelledby="supply-order-title">
+ <div class="ord-grid">
+  <div><div class="eyebrow">Order &amp; quotation enquiries</div><h3 id="supply-order-title">Build your product request</h3><p class="ord-description">Request a quote for Boelie's Bites dog food, cleaning and hygiene materials or stationery. Choose what you need, review your request, and send it directly to Wesley for confirmation.</p><p class="ord-description">Returning dog-food customers can optionally remember product preferences on this device, or request a recurring order arrangement. This does not create an account, schedule or charge automatically.</p><div class="ord-pref-actions"><button type="button" id="ord-load" hidden>Use saved product preferences</button><button type="button" id="ord-clear-saved" hidden>Forget saved preferences</button></div><p id="ord-pref-status" class="ord-status" role="status"></p></div>
+  <div>
+   <form id="ord-form" class="ord-form">
+    <div class="ord-fields">
+     <div class="ord-field"><label for="ord-category">Product category *</label><select id="ord-category" required><option value="dog">Boelie's Bites dog food</option><option value="clean">Cleaning and hygiene materials</option><option value="stationery">Stationery</option></select></div>
+     <div class="ord-field"><label for="ord-item">Product or requirements (optional)</label><input id="ord-item" maxlength="120" placeholder="e.g. adult dog food"></div>
+     <div class="ord-field"><label for="ord-size">Preferred size or pack (optional)</label><input id="ord-size" maxlength="60" placeholder="e.g. desired bag size"></div>
+     <div class="ord-field"><label for="ord-qty">Quantity *</label><input id="ord-qty" type="number" min="1" max="10000" step="1" inputmode="numeric" value="1" required></div>
+     <div class="ord-field"><label for="ord-fulfilment">Collection or delivery</label><select id="ord-fulfilment"><option>Discuss with Wesley</option><option>Collection</option><option>Delivery (subject to confirmation)</option></select></div>
+     <div class="ord-field"><label for="ord-area">Suburb or general area (optional)</label><input id="ord-area" maxlength="80" placeholder="e.g. Eersterust"></div>
+     <div class="ord-field ord-wide" id="ord-repeat-field"><label for="ord-repeat">Dog-food order preference</label><select id="ord-repeat"><option>Once-off order</option><option>Enquire about repeat orders every 2 weeks</option><option>Enquire about repeat orders every 4 weeks</option><option>Discuss a different repeat schedule</option></select></div>
+    </div>
+    <label class="ord-save"><input id="ord-save" type="checkbox"> Remember category, product, pack, quantity and recurring-order preference on this device. Do not enter personal details in product fields. Area is never saved.</label>
+    <div class="ord-actions"><button type="submit" class="btn btn-gold">Prepare order enquiry</button><button type="reset" class="btn btn-navy">Clear form</button></div>
+   </form>
+   <div id="ord-result" class="ord-result" hidden aria-live="polite" tabindex="-1"><h4>Review your product request</h4><p id="ord-summary"></p><div class="ord-actions"><a id="ord-wa" class="btn btn-gold" href="https://wa.me/27843546307" target="_blank" rel="noopener">WhatsApp order enquiry</a><a id="ord-email" class="btn btn-navy" href="mailto:wesley.rabie@stratovate.co.za">Email order enquiry</a></div><p class="ord-status">No order is placed until Wesley confirms stock, price and fulfilment arrangements.</p></div>
+  </div>
+ </div>
+</div>
+
 <div class="supply-next"><div><h3>Recycling collection through our Thuthuka partnership</h3><p>Looking to arrange collection of recyclable materials instead? Explore our separate recycling service.</p></div><a class="btn btn-navy" href="#recycling">Explore recycling collection</a></div>
 </div></section>
 
@@ -963,18 +1036,6 @@ function del(){(function d(){n--;t.nodeValue=w.slice(0,n);if(n>0)setTimeout(d,35
 })();
 </script>
 
-<dialog id="mag-reader" aria-labelledby="mag-title">
- <div class="mag-layout">
-  <header class="mag-header"><div><p>Stratovate | Portfolio reader</p><h2 id="mag-title">Portfolio</h2></div><button type="button" class="mag-close" id="mag-close" aria-label="Close portfolio reader">×</button></header>
-  <div class="mag-stage" id="mag-stage" aria-label="Magazine pages"><p class="mag-status" id="mag-status" role="status" aria-live="polite">Opening portfolio…</p><div class="mag-pages" id="mag-pages" aria-label="Rendered PDF pages"></div></div>
-  <footer class="mag-footer">
-   <div class="mag-group"><button class="mag-btn" id="mag-prev" type="button" aria-label="Previous page" disabled>← Previous</button><span class="mag-counter" id="mag-count" aria-live="polite">Opening…</span><button class="mag-btn" id="mag-next" type="button" aria-label="Next page" disabled>Next →</button></div>
-   <div class="mag-group"><button class="mag-btn" id="mag-single" type="button" aria-pressed="true">Single page</button><button class="mag-btn" id="mag-spread" type="button" aria-pressed="false">Magazine spread</button><button class="mag-btn" id="mag-zoom-out" type="button" aria-label="Zoom out">−</button><button class="mag-btn mag-fit" id="mag-fit" type="button" aria-label="Fit page">Fit</button><button class="mag-btn" id="mag-zoom-in" type="button" aria-label="Zoom in">+</button></div>
-   <div class="mag-group"><a class="mag-btn" id="mag-original" href="#" target="_blank" rel="noopener">Open original PDF</a><a class="mag-btn mag-download" id="mag-download" href="#" download>Download PDF</a></div>
-  </footer>
- </div>
-</dialog>
-
 
 <script id="portfolio-magazine-js">
 (function(){
@@ -986,7 +1047,7 @@ function del(){(function d(){n--;t.nodeValue=w.slice(0,n);if(n>0)setTimeout(d,35
  };
  const $=id=>document.getElementById(id);
  const dialog=$('mag-reader'), stage=$('mag-stage'), pages=$('mag-pages'), status=$('mag-status');
- if(!dialog||typeof dialog.showModal!=='function')return;
+ if(!dialog)return;
  let library=null,doc=null,loading=null,seq=0,renderSeq=0,page=1,spread=false,zoom=1,returnFocus=null,oldOverflow='';
  const narrow=()=>window.matchMedia('(max-width:640px)').matches;
  function updateButtons(){
@@ -1004,7 +1065,7 @@ function del(){(function d(){n--;t.nodeValue=w.slice(0,n);if(n>0)setTimeout(d,35
   return library;
  }
  async function render(){
-  if(!doc||!dialog.open)return;
+  if(!doc||dialog.hidden)return;
   const token=++renderSeq,localDoc=doc,first=page,twopage=spread&&!narrow()&&page>1&&page<doc.numPages;
   updateButtons();showStatus('Rendering page'+(twopage?'s':'')+'…');pages.replaceChildren();
   try{
@@ -1019,20 +1080,20 @@ function del(){(function d(){n--;t.nodeValue=w.slice(0,n);if(n>0)setTimeout(d,35
     await p.render({canvas:canvas,canvasContext:canvas.getContext('2d'),viewport:viewport,transform:ratio===1?null:[ratio,0,0,ratio,0,0]}).promise;
     return canvas;
    }));
-   if(token!==renderSeq||doc!==localDoc||!dialog.open)return;
+   if(token!==renderSeq||doc!==localDoc||dialog.hidden)return;
    pages.replaceChildren(...canvases);status.hidden=true;stage.scrollTop=0;stage.scrollLeft=0;updateButtons();
-  }catch(err){if(token===renderSeq&&dialog.open){showStatus('This page could not be rendered. Try another page or open the original PDF.');pages.replaceChildren();}}
+  }catch(err){if(token===renderSeq&&!dialog.hidden){showStatus('This page could not be rendered. Try another page or open the original PDF.');pages.replaceChildren();}}
  }
  async function openReader(file,trigger){
   seq++;const run=seq;cleanup();returnFocus=trigger;page=1;zoom=1;spread=!narrow();
   $('mag-title').textContent=files[file];$('mag-download').href=file;$('mag-original').href=file;$('mag-count').textContent='Opening…';
-  showStatus('Opening portfolio…');oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal();$('mag-close').focus();updateButtons();
+  showStatus('Opening portfolio…');dialog.hidden=false;dialog.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});$('mag-close').focus({preventScroll:true});updateButtons();
   try{
-   const lib=await getLibrary();if(run!==seq||!dialog.open)return;
+   const lib=await getLibrary();if(run!==seq||dialog.hidden)return;
    loading=lib.getDocument({url:new URL(file,document.baseURI).href,isEvalSupported:false,cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/cmaps/',cMapPacked:true,standardFontDataUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/standard_fonts/',wasmUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/wasm/'});
-   doc=await loading.promise;if(run!==seq||!dialog.open)return;
+   const loadedDoc=await loading.promise;if(run!==seq||dialog.hidden)return;doc=loadedDoc;
    await render();
-  }catch(err){if(run===seq&&dialog.open){doc=null;updateButtons();$('mag-count').textContent='Online reader unavailable';showStatus('The online reader could not load this portfolio. Please use Open original PDF or Download PDF below.');}}
+  }catch(err){if(run===seq&&!dialog.hidden){doc=null;updateButtons();$('mag-count').textContent='Online reader unavailable';showStatus('The online reader could not load this portfolio. Please use Open original PDF or Download PDF below.');}}
  }
  function step(direction){
   if(!doc)return;const currentSpread=spread&&!narrow();
@@ -1046,15 +1107,15 @@ function del(){(function d(){n--;t.nodeValue=w.slice(0,n);if(n>0)setTimeout(d,35
  $('mag-zoom-in').addEventListener('click',()=>{zoom=Math.min(2,zoom+.25);render();});
  $('mag-zoom-out').addEventListener('click',()=>{zoom=Math.max(.75,zoom-.25);render();});
  $('mag-fit').addEventListener('click',()=>{zoom=1;render();});
- $('mag-close').addEventListener('click',()=>dialog.close());
- dialog.addEventListener('close',()=>{seq++;cleanup();document.body.style.overflow=oldOverflow;if(returnFocus&&returnFocus.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null;});
- dialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&!$('mag-next').disabled){e.preventDefault();step(1);}else if(e.key==='ArrowLeft'&&!$('mag-prev').disabled){e.preventDefault();step(-1);}});
+ function closeReader(){seq++;cleanup();dialog.hidden=true;if(returnFocus&&returnFocus.isConnected){returnFocus.scrollIntoView({behavior:'auto',block:'nearest'});returnFocus.focus({preventScroll:true});}returnFocus=null;}
+ $('mag-close').addEventListener('click',closeReader);
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeReader();return;}if(e.key==='ArrowRight'&&!$('mag-next').disabled){e.preventDefault();step(1);}else if(e.key==='ArrowLeft'&&!$('mag-prev').disabled){e.preventDefault();step(-1);}});
  document.addEventListener('click',e=>{
   const link=e.target.closest('a[href]');if(!link||link.hasAttribute('download')||link.closest('#mag-reader')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const file=link.getAttribute('href');if(!Object.prototype.hasOwnProperty.call(files,file))return;
   e.preventDefault();openReader(file,link);
  });
- let resizeTimer;window.addEventListener('resize',()=>{if(!dialog.open||!doc)return;clearTimeout(resizeTimer);resizeTimer=setTimeout(render,180);});
+ let resizeTimer;window.addEventListener('resize',()=>{if(dialog.hidden||!doc)return;clearTimeout(resizeTimer);resizeTimer=setTimeout(render,180);});
 })();
 </script>
 
@@ -1072,6 +1133,37 @@ function del(){(function d(){n--;t.nodeValue=w.slice(0,n);if(n>0)setTimeout(d,35
   result.hidden=false;result.focus({preventScroll:true});
  });
  form.addEventListener('input',()=>{result.hidden=true;});form.addEventListener('reset',()=>{result.hidden=true;});
+})();
+</script>
+
+
+<script id="stratovate-order-js">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id),form=$('ord-form');if(!form)return;
+ const result=$('ord-result'),category=$('ord-category'),status=$('ord-pref-status'),key='stratovate-product-preferences-v1';
+ const categories={dog:{name:"Boelie's Bites dog food",item:'e.g. adult dog food',size:'e.g. desired bag size'},clean:{name:'Cleaning and hygiene materials',item:'e.g. multipurpose cleaner',size:'e.g. litres or pack size'},stationery:{name:'Stationery',item:'e.g. A4 paper or files',size:'e.g. ream or pack size'}};
+ const val=id=>$(id).value.trim();
+ function stored(){try{return JSON.parse(localStorage.getItem(key)||'null');}catch(e){return null;}}
+ function setPrefButtons(){const has=!!stored();$('ord-load').hidden=!has;$('ord-clear-saved').hidden=!has;}
+ function updateCategory(){const info=categories[category.value]||categories.dog;$('ord-item').placeholder=info.item;$('ord-size').placeholder=info.size;$('ord-repeat-field').hidden=category.value!=='dog';result.hidden=true;}
+ category.addEventListener('change',updateCategory);
+ document.querySelectorAll('[data-supply-category]').forEach(link=>link.addEventListener('click',()=>{category.value=link.dataset.supplyCategory;updateCategory();}));
+ $('ord-load').addEventListener('click',()=>{const p=stored();if(!p||!categories[p.category])return;category.value=p.category;$('ord-item').value=String(p.item||'').slice(0,120);$('ord-size').value=String(p.size||'').slice(0,60);$('ord-qty').value=String(Math.max(1,Math.min(10000,Number(p.qty)||1)));if(category.value==='dog'&&[...$('ord-repeat').options].some(o=>o.value===p.repeat))$('ord-repeat').value=p.repeat;$('ord-save').checked=true;updateCategory();status.textContent='Product preferences restored on this device. Confirm current details before sending.';});
+ $('ord-clear-saved').addEventListener('click',()=>{try{localStorage.removeItem(key);}catch(e){}$('ord-save').checked=false;setPrefButtons();status.textContent='Saved preferences removed from this browser.';});
+ form.addEventListener('submit',e=>{
+  e.preventDefault();if(!form.reportValidity())return;
+  const cat=category.value, info=categories[cat];if(!info)return;
+  const parts=['Category: '+info.name,'Product or requirements: '+(val('ord-item')||'To be confirmed'),'Preferred size / pack: '+(val('ord-size')||'To be confirmed'),'Quantity: '+val('ord-qty'),'Fulfilment: '+val('ord-fulfilment'),'General area: '+(val('ord-area')||'To be confirmed')];
+  if(cat==='dog')parts.push('Order preference: '+val('ord-repeat'));
+  const summary=parts.join('\n'),body='Hello Wesley, I would like a Stratovate product quotation.\n\n'+summary+'\n\nPlease confirm available products, pricing and fulfilment arrangements.';
+  $('ord-summary').textContent=summary;$('ord-wa').href='https://wa.me/27843546307?text='+encodeURIComponent(body);$('ord-email').href='mailto:wesley.rabie@stratovate.co.za?subject=Product%20order%20enquiry&body='+encodeURIComponent(body);
+  if($('ord-save').checked){try{localStorage.setItem(key,JSON.stringify({category:cat,item:val('ord-item'),size:val('ord-size'),qty:val('ord-qty'),repeat:cat==='dog'?val('ord-repeat'):''}));status.textContent='Product preferences saved on this device only.';setPrefButtons();}catch(err){status.textContent='This browser cannot save preferences. Your enquiry is still ready.';}}
+  result.hidden=false;result.focus({preventScroll:true});
+ });
+ form.addEventListener('input',()=>{result.hidden=true;});
+ form.addEventListener('reset',()=>{result.hidden=true;setTimeout(updateCategory,0);});
+ updateCategory();setPrefButtons();
 })();
 </script>
 
