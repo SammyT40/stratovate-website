@@ -582,6 +582,16 @@ body.route-portfolio-item .portfolio-item{max-width:720px;margin:auto}
 .news-form .btn{justify-self:start}
 body.route-ready section:focus,body.route-ready #top:focus{outline:none}
 @media(max-width:800px){.news-layout{grid-template-columns:1fr;gap:28px}.news-form{padding:21px}#newsletter,#hub{padding:40px 0}#home-pathways{padding:32px 0}.path-grid,#hub .path-grid{grid-template-columns:1fr}.path-card{padding:15px 16px}}
+</style><style id="stratovate-partner-release">
+/* The supplied logo is confined to the recycling partnership box. */
+.rec-partner-logo{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.rec-partner-copy{flex:1;min-width:0}
+.rec-partner-logo .thuthuka-logo{width:clamp(94px,12vw,144px);height:auto;object-fit:contain;display:block;flex-shrink:0}
+.news-footerlinks{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+body.route-ready>section[id]{scroll-margin-top:126px}
+body.route-ready #hub,body.route-ready #design{scroll-margin-top:126px}
+#privacy,#academic-quote,#ops-readiness,#portfolio-corporate,#portfolio-operations,#portfolio-academic,#supply-order{scroll-margin-top:106px}
+@media(max-width:500px){.rec-partner-logo{gap:12px;padding:14px}.rec-partner-logo strong{font-size:19px}.rec-partner-logo .thuthuka-logo{width:108px}body.route-ready>section[id]{scroll-margin-top:112px}}
 </style></head>
 <body>
 <header class="nav" id="nav"><div class="wrap nav-in">
@@ -846,7 +856,7 @@ body.route-ready section:focus,body.route-ready #top:focus{outline:none}
  <div class="rec-grid">
   <div>
    <div class="sec-head" style="margin-bottom:16px"><div class="eyebrow">Recycling &amp; resource recovery</div><h2 id="recycling-title">Book a recycling collection</h2><p>Stratovate Solutions coordinates recycling collections in partnership with Thuthuka Recycling Pick-Up Service, supporting households, businesses, schools and community organisations.</p></div>
-   <div class="rec-partner"><small>Collection partnership</small><strong>STRATOVATE × THUTHUKA</strong><span>Recycling Pick-Up Service</span></div>
+   <div class="rec-partner rec-partner-logo"><div class="rec-partner-copy"><small>In partnership with</small><strong>Thuthuka</strong><span>Recycling Pick-Up Service</span></div><img class="thuthuka-logo" src="thuthuka-recycling-pick-up-logo.png" alt="Thuthuka Recycling Pick-Up Service logo" width="700" height="700" loading="lazy" decoding="async"></div>
    <h3 style="font-size:21px">Materials we can discuss for collection</h3>
    <ul class="rec-materials"><li>Cardboard and paper</li><li>Glass</li><li>Aluminium</li><li>Other recyclable materials</li></ul>
    <p class="rec-note">Collections are arranged at no collection charge where pickup can be confirmed. Material acceptance, location, volume and availability are agreed before collection. Contact us about your requirements, including mixed recyclable materials.</p>
@@ -949,7 +959,7 @@ body.route-ready section:focus,body.route-ready #top:focus{outline:none}
       <button class="btn btn-gold" type="submit">Prepare subscription email</button>
       <p class="news-help">This opens an email draft for you to send to Stratovate. Your subscription is not recorded until you send it and Stratovate processes your request.</p>
       <p id="news-status" role="status" class="news-help"></p>
-      <a class="news-link" href="mailto:samantha.rabie@stratovate.co.za?subject=Stratovate%20Insights%20unsubscribe">Request to unsubscribe</a> <span aria-hidden="true">·</span> <a class="news-link" href="#privacy">Privacy notice</a>
+      <div class="news-footerlinks"><a class="news-link" href="mailto:samantha.rabie@stratovate.co.za?subject=Stratovate%20Insights%20unsubscribe">Request to unsubscribe</a> <span aria-hidden="true">·</span> <a class="news-link" href="#privacy">Privacy notice</a></div>
     </form>
   </div>
 </div></section>
