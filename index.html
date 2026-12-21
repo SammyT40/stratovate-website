@@ -604,7 +604,7 @@ body.route-ready #hub,body.route-ready #design{scroll-margin-top:126px}
 #products #choose .ranges a:hover,#products #choose .ranges a:focus-visible{border-color:var(--range-accent);box-shadow:0 10px 25px rgba(13,27,42,.1)}
 @media(max-width:800px){#products #choose .ranges a{border-top:1px solid #dce3ec;border-left:4px solid var(--range-accent);background:linear-gradient(90deg,var(--range-tint),#fff 50%)}}
 </style><style id="reader-reliability">#mag-reader .mag-pages img{display:block;max-width:none;flex:none;background:#fff;box-shadow:0 8px 26px rgba(13,27,42,.23);border-radius:1px}.portfolio-actions{flex-wrap:wrap}#testimonials{padding:60px 0}#testimonials .tgrid:empty{display:none}@media (min-width:1181px) and (max-width:1340px){header.nav nav.links{gap:11px!important}header.nav .brand img{max-width:194px}}</style>
-<meta name="stratovate-version" content="v10-restored-r5-2026-12-21">
+<meta name="stratovate-version" content="v10-restored-r6-2026-12-21">
 <style id="festive-newsletter-style">
 #newsletter .featured-issue{display:grid;grid-template-columns:minmax(100px,155px) minmax(0,1fr);gap:18px;margin:24px 0 25px;padding:17px;background:#fff;border:1px solid #e3d9be;border-radius:13px;align-items:center;box-shadow:0 5px 17px #10223809}
 #newsletter .featured-issue .issue-cover{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 3px 12px #10223825}
@@ -624,6 +624,18 @@ body.route-ready #hub,body.route-ready #design{scroll-margin-top:126px}
 #testimonials .testimonial-feedback p{color:#e2eaf4}
 #testimonials .testimonial-feedback a.btn-gold{color:#101b2a}
 @media(max-width:700px){#testimonials .tgrid{grid-template-columns:minmax(0,1fr)}#testimonials .tcard{padding:23px}#testimonials .testimonial-feedback{padding:24px 18px}}
+</style>
+
+<style id="homepage-testimonials-style">
+#home-testimonials{padding:48px 0 50px;background:#fff}
+#home-testimonials .sec-head.center{margin:0 auto 26px}
+#home-testimonials .sec-head h2{margin:0 0 10px}
+#home-testimonials .tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+#home-testimonials .tcard{padding:22px 24px;gap:14px;min-width:0;overflow-wrap:anywhere}
+#home-testimonials .tcard blockquote{font-size:16px;line-height:1.55}
+#home-testimonials .tcard .who{margin-top:auto}
+#home-testimonials .home-testimonial-actions{margin-top:24px;text-align:center}
+@media(max-width:700px){#home-testimonials{padding:34px 0 38px}#home-testimonials .tgrid{grid-template-columns:minmax(0,1fr);gap:14px}#home-testimonials .tcard{padding:19px 20px}#home-testimonials .sec-head.center{margin-bottom:20px}}
 </style>
 </head>
 <body>
@@ -650,6 +662,14 @@ body.route-ready #hub,body.route-ready #design{scroll-margin-top:126px}
 <section id="home-pathways" aria-labelledby="home-pathways-title"><div class="wrap">
   <div class="sec-head"><div class="eyebrow">Explore our services</div><h2 id="home-pathways-title">Find the right support</h2></div>
   <div class="path-grid" id="paths"></div>
+</div></section>
+<section id="home-testimonials" aria-labelledby="home-testimonials-title"><div class="wrap">
+  <div class="sec-head center"><h2 id="home-testimonials-title">What our clients say</h2></div>
+  <div class="tgrid">
+    <article class="tcard"><blockquote>“Samantha and the Stratovate team are excellent, providing professional and reliable service on every project.”</blockquote><div class="who"><b>Muriel Serfontein-Jordaan</b><span>Senior Lecturer, University of Pretoria</span></div></article>
+    <article class="tcard"><blockquote>“They assisted me with participant recruitment and interview scheduling, making what had been a challenging part of my research much easier. The team was professional, efficient, and delivered within the agreed timelines.”</blockquote><div class="who"><b>Anonymous client</b><span>Research support client</span></div></article>
+  </div>
+  <div class="home-testimonial-actions"><a class="btn btn-navy" href="#testimonials">Read client testimonials <span aria-hidden="true">→</span></a></div>
 </div></section>
 <div id="crumb" class="wrap" hidden aria-label="Breadcrumb"></div>
 <section id="hub" aria-label="Service navigation" hidden><div class="wrap"></div></section>
@@ -1367,7 +1387,7 @@ function rows(key){return menus[key].slice(1).map(([id,title,sub])=>'<a class="p
 $('paths').innerHTML=rows('top');
 const design=$('design-request').parentElement;
 const designPage=document.createElement('section');designPage.id='design';designPage.className='tint';const designWrap=document.createElement('div');designWrap.className='wrap';designPage.append(designWrap);designWrap.append(design);$('contact').before(designPage);
-const pages=all('body>section[id]').filter(el=>el.id!=='home-pathways');
+const pages=all('body>section[id]').filter(el=>!['home-pathways','home-testimonials'].includes(el.id));
 const stats=one('body>.stats'),oldTiles=one('body>.tiles'),cta=one('body>.ctaband');
 const extras={company:'about',advisory:'services',training:'services',faq:'client-tools','ops-readiness':'client-tools','academic-quote':'client-tools',privacy:'contact','portfolio-operations':'portfolio','portfolio-academic':'portfolio','portfolio-corporate':'portfolio','pet-catalogue':'products','cleaning-catalogue':'products','stationery-catalogue':'products','supply-order':'products'};
 const parents={operations:'ops','ops-readiness':'ops',agri:'ops','portfolio-operations':'ops',research:'academic','academic-quote':'academic','portfolio-academic':'academic',advisory:'business',training:'business',design:'business',fund:'business',company:'about',team:'about',why:'about',insights:'about',projects:'about',work:'about',purpose:'about',ops:'services',academic:'services',business:'services','pet-catalogue':'products','stationery-catalogue':'products','cleaning-catalogue':'products','supply-order':'products',privacy:'contact',faq:'client-tools',newsletter:'about',testimonials:'about','portfolio-corporate':'business'};
@@ -1385,7 +1405,7 @@ function view(){
  let page=k==='top'?'top':menus[k]?'hub':extras[k]||k;
  if(page!=='top'&&!pages.some(el=>el.id===page)){page='top';k='top'}
  const home=page==='top';
- $('top').hidden=!home;setHidden(stats,!home);$('home-pathways').hidden=!home;setHidden(oldTiles,true);setHidden(cta,true);
+ $('top').hidden=!home;setHidden(stats,!home);$('home-pathways').hidden=!home;$('home-testimonials').hidden=!home;setHidden(oldTiles,true);setHidden(cta,true);
  pages.forEach(el=>el.hidden=el.id!==page);
  const parent=parents[k]||'top';$('crumb').hidden=home;$('crumb').innerHTML='<a href="#'+parent+'">← '+(menus[parent]?.[0]||titleFor[parent]||'Home')+'</a>';
  if(page==='hub'){const intro=k==='services'?'<p>Choose the area that best fits your needs.</p>':'';one('#hub .wrap').innerHTML='<h2>'+menus[k][0]+'</h2>'+intro+'<div class="path-grid">'+rows(k)+'</div>'}
