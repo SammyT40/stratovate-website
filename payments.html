@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payments | Stratovate Solutions</title>
+<meta name="description" content="Request verified payment instructions for Stratovate invoices, deposits, products and services.">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--navy:#0D1B2A;--navy2:#1F3864;--gold:#C9952A;--gold2:#E7C270;--muted:#5c6676;--line:#e7ebf2;--bg:#F5F8FC}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,system-ui,Arial,sans-serif;color:#1b2536;background:var(--bg)}a{color:var(--navy2)}header{background:var(--navy);color:white;padding:20px 24px}header .inner{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:1100px;margin:auto}header a{color:white;text-decoration:none}header .brand{font-family:Georgia,serif;font-weight:bold;letter-spacing:.035em;font-size:22px}header .brand span{color:var(--gold2)}main{max-width:1100px;margin:auto;padding:48px 24px 70px}h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.15;margin:0}h1{font-size:clamp(36px,5vw,54px);letter-spacing:-.025em}h2{font-size:24px}.intro{max-width:670px;margin:16px 0 25px;color:var(--muted);font-size:18px}.status{padding:14px 17px;background:#FBF6EC;border:1px solid #e4cf9e;border-radius:10px;color:#5b4110;margin:0 0 27px}.columns{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}.panel{padding:28px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(13,27,42,.06)}label,legend{font-weight:650;font-size:14px;display:block;margin-bottom:6px}fieldset{border:0;margin:22px 0 20px;padding:0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:12px;cursor:pointer;margin:0;font-weight:550}.choice:has(input:checked){border-color:var(--gold);background:#fbf6ec}.choice input{accent-color:var(--navy2);width:18px;height:18px;flex:none}.field{margin:0 0 15px}input:not([type=radio]){display:block;width:100%;border:1px solid #bac6d5;padding:12px;font:inherit;border-radius:8px;background:white;color:#1b2536}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.hint{font-size:13px;color:var(--muted);margin:5px 0 0}.btn{display:block;border:0;border-radius:44px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231800;font:700 15px/1.4 Inter,system-ui,sans-serif;padding:14px 20px;text-align:center;cursor:pointer;width:100%;text-decoration:none}.secondary{background:white;border:1px solid #bac6d5;color:var(--navy2);margin-top:10px}.steps{list-style:none;padding:0;margin:18px 0 26px;counter-reset:steps}.steps li{position:relative;padding:0 0 17px 42px;counter-increment:steps}.steps li:before{content:counter(steps);position:absolute;left:0;top:0;width:30px;height:30px;background:#EEF3FB;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--navy2)}.steps b{display:block}.steps span{font-size:14px;color:var(--muted)}.support{border-top:1px solid var(--line);padding-top:18px;font-size:14px;overflow-wrap:anywhere}.preview{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}.preview pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px}.error{color:#922b20;font-size:14px;font-weight:600}footer{background:var(--navy);color:#d9e1ee;padding:23px;text-align:center;font-size:13px}footer a{color:#fff}@media(max-width:780px){.columns{grid-template-columns:1fr}.panel{padding:20px}main{padding-top:30px}}@media(max-width:430px){.options{grid-template-columns:1fr}header .brand{font-size:18px}header .home{font-size:13px}main{padding-inline:16px}}
+</style></head>
+<body>
+<header><div class="inner"><a class="brand" href="./">STRATOVATE <span> SOLUTIONS</span></a><a class="home" href="./">Return to website</a></div></header>
+<main>
+<h1>Payment centre</h1>
+<p class="intro">Request payment instructions for your Stratovate invoice, project deposit, digital product or order.</p>
+<div class="status" role="status"><strong>Online checkout is not active yet.</strong> You can request verified payment instructions from our team below. No money is collected on this page.</div>
+<div class="columns">
+<section class="panel"><h2>Request payment instructions</h2>
+<form id="request">
+<fieldset><legend>What are you paying for?</legend><div class="options">
+<label class="choice"><input type="radio" name="purpose" value="Invoice" checked>Invoice</label>
+<label class="choice"><input type="radio" name="purpose" value="Project deposit">Project deposit</label>
+<label class="choice"><input type="radio" name="purpose" value="Digital product">Digital product</label>
+<label class="choice"><input type="radio" name="purpose" value="Products or services">Products or services</label>
+</div></fieldset>
+<div class="field"><label for="ref">Invoice, quote or order reference</label><input id="ref" required maxlength="80" placeholder="e.g. INV-2027-001"><p class="hint">Use the reference issued by Stratovate.</p></div>
+<div class="field"><label for="name">Your name or company</label><input id="name" required maxlength="100" autocomplete="name"></div>
+<div class="field"><label for="amount">Amount on your invoice (ZAR)</label><input id="amount" type="text" inputmode="decimal" maxlength="12" placeholder="e.g. 1500.00"><p class="hint">Optional. Our team will confirm the amount before providing instructions.</p></div>
+<p class="hint">Please do not enter any card, banking or identity information. Your request stays on this page until you choose to send it.</p>
+<p id="err" class="error" role="alert"></p><button class="btn" type="submit">Review payment request</button>
+</form>
+<div id="preview" class="preview" hidden tabindex="-1"><strong>Review your request</strong><pre id="summary"></pre><a class="btn" id="email" href="mailto:samantha.rabie@stratovate.co.za">Open email request</a><a class="btn secondary" id="whatsapp" href="https://wa.me/27743013644" target="_blank" rel="noopener noreferrer">Open WhatsApp request</a><p class="hint">Your request opens in your chosen app for you to send. This does not confirm or initiate payment.</p></div>
+</section>
+<aside class="panel"><h2>How it works</h2><ol class="steps"><li><b>Submit your reference</b><span>Tell us which confirmed invoice, quote or product the request relates to.</span></li><li><b>Receive payment instructions</b><span>Our team confirms the total in rand and sends you verified instructions.</span></li><li><b>Receive confirmation</b><span>We confirm payment after checking the transaction against your order.</span></li></ol>
+<div class="support"><strong>Need help with your payment?</strong><p><a href="mailto:samantha.rabie@stratovate.co.za">samantha.rabie@stratovate.co.za</a></p><p><a href="tel:+27711278158">071 127 8158</a></p><p class="hint">Never send your card number, PIN or banking password by email or WhatsApp.</p></div></aside>
+</div></main>
+<footer>Stratovate Solutions (Pty) Ltd · <a href="./#privacy">Privacy notice</a> · <a href="./#contact">Contact</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const form=$('request');
+form.addEventListener('input',()=>{$('preview').hidden=true;$('err').textContent=''});
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ const ref=$('ref').value.trim(), name=$('name').value.trim(), raw=$('amount').value.trim().replace(',','.');
+ if(!ref||!name){$('err').textContent='Please enter your reference and name.';return}
+ if(raw&&(!/^\d{1,9}(\.\d{1,2})?$/.test(raw)||Number(raw)<1)){$('err').textContent='Enter an amount of at least R1.00, with up to two decimal places.';return}
+ const purpose=new FormData(form).get('purpose');
+ const amt=raw?new Intl.NumberFormat('en-ZA',{style:'currency',currency:'ZAR'}).format(Number(raw)):'To be confirmed';
+ const body=['Hello Stratovate,','Please confirm payment instructions for my request.','Purpose: '+purpose,'Reference: '+ref,'Name/company: '+name,'Amount: '+amt,'Thank you.'].join('\n');
+ $('summary').textContent=body;
+ $('email').href='mailto:samantha.rabie@stratovate.co.za?subject='+encodeURIComponent('Payment instructions request')+'&body='+encodeURIComponent(body);
+ $('whatsapp').href='https://wa.me/27743013644?text='+encodeURIComponent(body);
+ $('preview').hidden=false;$('preview').focus();
+});
+</script></body></html>
