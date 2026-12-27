@@ -74,6 +74,23 @@ if(Object.hasOwn(plans,query.get('toolkit'))){
  $('method').value=query.get('method')==='swift'?'International bank transfer (SWIFT)':'Local bank transfer (EFT)';
  $('details').value=plans[query.get('toolkit')];
 }
+const details=$('details'),service=$('service');
+const hints={'Pet food':'Dog food size (8 kg or 19 kg), quantity, delivery or collection location','Digital products and toolkits':'Toolkit name and edition (Essential, Professional or Business Plus)','Academic editing and formatting':'Document type, word count, deadline and requirements','Research support':'Research support required, scope and deadline','Business advisory':'Business needs and preferred consultation date','Operations and logistics':'Operational requirements, location and scope','Recycling services':'Materials, estimated quantities and collection address','Diesel supply enquiries':'Litres required, delivery location and frequency','Stationery and office supplies':'Items, quantities and delivery location','Cleaning and hygiene supplies':'Products, quantities and delivery location','Website design':'Website requirements and preferred deadline'};
+let previous=service.value;
+const drafts=new Map();
+function syncService(){
+ const next=service.value;
+ if(next!==previous){
+  drafts.set(previous,details.value);
+  details.value=drafts.get(next)||'';
+  previous=next;
+ }
+ details.placeholder=hints[next]||'Product, quantity or payment question';
+ hide();
+}
+service.addEventListener('change',syncService);
+$('purpose').addEventListener('change',syncService);
+syncService();
 
 })();
 </script>
