@@ -34,7 +34,7 @@
 <div><label for="method">Preferred payment method</label><select id="method"><option value="">Select if known (optional)</option><option>Local bank transfer (EFT)</option><option>International bank transfer (SWIFT)</option></select></div>
 <div class="two"><div><label for="customer">Name</label><input id="customer" autocomplete="name" maxlength="120" required></div><div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" maxlength="254" required></div></div>
 <div class="two"><div><label for="country">Country (optional)</label><input id="country" autocomplete="country-name" maxlength="100"></div><div><label for="reference">Invoice or quote reference (if available)</label><input id="reference" maxlength="80"></div></div>
-<div id="service-guidance" class="note" aria-live="polite"></div><div><label for="referral">How did you hear about us? (optional)</label><select id="referral"><option value="">Prefer not to say</option><option>Google or web search</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>WhatsApp</option><option>Referral</option><option>Other</option></select></div><div><label for="details" id="details-label">Order or payment details (optional)</label><textarea id="details" maxlength="1000" placeholder="Product, quantity or payment question"></textarea></div>
+<div id="service-guidance" class="note" aria-live="polite"></div><div><label for="referral">How did you hear about us? (optional; change or clear the suggested source)</label><select id="referral"><option value="">Prefer not to say</option><option>Google or web search</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>WhatsApp</option><option>Referral</option><option>Other</option></select></div><div><label for="details" id="details-label">Order or payment details (optional)</label><textarea id="details" maxlength="1000" placeholder="Product, quantity or payment question"></textarea></div>
 </div>
 <p class="note">By sending your request, you share your details with Stratovate so we can respond. <a href="./#privacy">Privacy notice</a>. Do not enter card numbers, PINs, banking passwords or one-time passwords.</p>
 <button type="submit" class="btn gold">Review request</button>
@@ -102,4 +102,4 @@ syncService();
 
 })();
 </script>
-</body></html>
+<script src="campaign-attribution.js" defer></script></body></html>
