@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://stratovate.co.za/sitemap.xml
