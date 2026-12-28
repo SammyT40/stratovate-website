@@ -3,6 +3,8 @@
 const q=new URLSearchParams(location.search);
 const source=(q.get('utm_source')||'').toLowerCase();
 const medium=(q.get('utm_medium')||'').toLowerCase();
+const campaigns=['academic_editing','research_support','operations_consulting','operations_toolkit','recycling','diesel','pet_food','cleaning','stationery','company_profile','general'];
+const campaign=(q.get('utm_campaign')||'').toLowerCase();
 const labels={google:['Google or other search','Google or web search'],tiktok:['TikTok','TikTok'],facebook:['Facebook','Facebook'],instagram:['Instagram','Instagram'],linkedin:['LinkedIn','LinkedIn'],whatsapp:['WhatsApp','WhatsApp'],referral:['Existing customer referral','Referral']};
 if(!Object.hasOwn(labels,source))return;
 const paid=['cpc','ppc','paid','paid_social','paid-social','ads'].includes(medium);
@@ -21,7 +23,7 @@ function decorate(a){
  const raw=a.getAttribute('href');if(!raw||raw.startsWith('#'))return;
  let u;try{u=new URL(raw,location.href)}catch{return;}
  if(u.origin!==location.origin||!paths.includes(u.pathname))return;
- if(!u.searchParams.has('utm_source')){u.searchParams.set('utm_source',source);if(allowedMedium.includes(medium))u.searchParams.set('utm_medium',medium);}
+ if(!u.searchParams.has('utm_source')){u.searchParams.set('utm_source',source);if(allowedMedium.includes(medium))u.searchParams.set('utm_medium',medium);if(campaigns.includes(campaign))u.searchParams.set('utm_campaign',campaign);}
  a.href=u.href;
 }
 document.querySelectorAll('a[href]').forEach(decorate);
@@ -44,15 +46,27 @@ const campaign=new URLSearchParams(location.search);
 const sources=['google','tiktok','facebook','instagram','linkedin','whatsapp','referral'];
 const media=['cpc','ppc','paid','paid_social','paid-social','ads','organic','social','organic_social','organic-social','status','group','referral'];
 const source=(campaign.get('utm_source')||'').toLowerCase(),medium=(campaign.get('utm_medium')||'').toLowerCase();
+const campaigns=['academic_editing','research_support','operations_consulting','operations_toolkit','recycling','diesel','pet_food','cleaning','stationery','company_profile','general'];
+const campaignName=(campaign.get('utm_campaign')||'').toLowerCase();
 const safeURL=new URL(location.origin+route);
 if(sources.includes(source))safeURL.searchParams.set('utm_source',source);
 if(media.includes(medium))safeURL.searchParams.set('utm_medium',medium);
+if(campaigns.includes(campaignName))safeURL.searchParams.set('utm_campaign',campaignName);
 let safeRef='';
 try{const u=new URL(document.referrer);if(u.protocol==='https:'||u.protocol==='http:')safeRef=u.origin+'/'}catch{}
 const pageTitle=route.includes('operations-toolkit')?'Operations Excellence Toolkit':route.includes('payments')?'Payments and orders':route.includes('profile')?'Company profile':route.includes('/insights/')?'News and insights':'Stratovate Solutions';
 function emit(name,params={}){
  if(choice==='allow'&&started&&typeof window.gtag==='function')window.gtag('event',name,{...params,page_location:safeURL.href,page_title:pageTitle,page_referrer:safeRef});
 }
+const serviceRoutes={academic:'academic_editing','academic-quote':'academic_editing','portfolio-academic':'academic_editing',research:'research_support',ops:'operations_consulting',operations:'operations_consulting','ops-readiness':'operations_consulting','portfolio-operations':'operations_consulting',recycling:'recycling',diesel:'diesel','pet-catalogue':'pet_food','cleaning-catalogue':'cleaning','stationery-catalogue':'stationery'};
+let lastServiceRoute='';
+function trackService(){
+ const hash=location.hash.slice(1).toLowerCase();
+ const section=Object.hasOwn(serviceRoutes,hash)?serviceRoutes[hash]:'';
+ if(section&&hash!==lastServiceRoute)emit('service_view',{service_name:section,service_section:hash});
+ lastServiceRoute=hash;
+}
+window.addEventListener('hashchange',()=>{if(choice==='allow'&&started)trackService()});
 function start(){
  if(started||choice!=='allow')return;
  started=true;
@@ -66,6 +80,7 @@ function start(){
  const script=document.createElement('script');
  script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;script.referrerPolicy='no-referrer';document.head.appendChild(script);
  emit('page_view');
+ trackService();
 }
 function storeChoice(v){choice=v;try{localStorage.setItem(key,v)}catch{}}
 function eraseAnalyticsCookies(){
