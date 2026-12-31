@@ -1484,4 +1484,28 @@ f.addEventListener('submit',e=>{
  location.href=mailto;
 });
 })();
-</script><script src="campaign-attribution.js" defer></script></body></html>
+</script><script src="campaign-attribution.js" defer></script><script id="approved-testimonials-feed">
+(function(){
+  function addApprovedTestimonials(items){
+    if(!Array.isArray(items)) return;
+    const grids=[{el:document.querySelector('#home-testimonials .tgrid'),short:true},{el:document.getElementById('tgrid'),short:false}];
+    for(const grid of grids){
+      if(!grid.el) continue;
+      grid.el.querySelectorAll('[data-managed-testimonial]').forEach(el=>el.remove());
+      const fragment=document.createDocumentFragment();
+      for(const item of items){
+        if(!item || typeof item.name!=='string'||typeof item.testimonial!=='string'||!item.name.trim()||!item.testimonial.trim()) continue;
+        const card=document.createElement('article');card.className='tcard';card.dataset.managedTestimonial='true';
+        const quote=document.createElement('blockquote');quote.style.whiteSpace='pre-line';quote.textContent='“'+(grid.short&&typeof item.excerpt==='string'&&item.excerpt.trim()?item.excerpt:item.testimonial)+'”';
+        const who=document.createElement('div');who.className='who';
+        const name=document.createElement('b');name.textContent=item.name;
+        const role=document.createElement('span');role.textContent=typeof item.role==='string'&&item.role.trim()?item.role:'Stratovate Solutions client';
+        who.append(name,role);card.append(quote,who);fragment.append(card);
+      }
+      grid.el.insertBefore(fragment,grid.el.firstChild);
+    }
+  }
+  fetch('testimonials-approved.json',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('Testimonials unavailable');return response.json();}).then(addApprovedTestimonials).catch(()=>{});
+})();
+</script>
+</body></html>
